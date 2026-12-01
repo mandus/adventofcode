@@ -4,7 +4,5 @@ fn:"input.txt"
 
 / sort orders both keys and values, so can just "!" and work with the keys (values) 
 / frequencies of the values are used for sorting only (=%d)
-dm:!>(?d)!=%d:"i"$=-read fn
-
-say "p1: %d"$*/3#dm
-say "p2: %d"$*/-3#dm
+f:{*/y#x}[!>(?d)!=%d:"v"$read fn]
+say "\n"/"part %d"$f'3 -3
