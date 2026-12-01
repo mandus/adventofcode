@@ -1,0 +1,10 @@
+#!/usr/bin/env goal
+fn:"input.txt"
+(2=#ARGS)and fn:ARGS@1
+
+/ sort orders both keys and values, so can just "!" and work with the keys (values) 
+/ frequencies of the values are used for sorting only (=%d)
+dm:!>(?d)!=%d:"i"$=-read fn
+
+say "p1: %d"$*/3#dm
+say "p2: %d"$*/-3#dm
