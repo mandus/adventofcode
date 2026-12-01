@@ -5,3 +5,7 @@ mz:{,/'+'+(x;y)} / more idiomatic row-wise zip, suggested from ngn
 gr:{x#'(y#0)} / grid of zeros, height x times width y. 
 / map a list of dicts x by key y - use as u.mld[dictlist;key]
 mld:{(x@`y)!x}
+/ create the unit matrix - added to utils later
+um:{[n](!n)=`!n}
+/ permutations of numbers 0,...,n-1; 0 1;1 0 for n=2, 0 1 2;0 2 1; 1 0 2; 1 2 0; 2 0 1; 2 1 0 for n=3, etc
+prm:{+(-x)$(!x){,/y@`x}/,\,'<'um x} / there are shorter but slower versions, like (,/@`)/|,\,'<'um
