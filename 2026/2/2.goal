@@ -1,0 +1,28 @@
+#!/usr/bin/env goal
+fn:"input.txt"
+(2=#ARGS)and fn:ARGS@1
+
+d:-2^do:"r"+-read fn
+l:6
+k:""\"roygbv"
+v:!l
+
+dst:,/l!(-v)+`v
+/ add "wrap-around" on diagonal; i.e where dist is 0
+dst:@[dst;&~dst;:;l]
+m:(,/k+`k)!dst
+
+say "p1",+/m@´d
+
+/ split input into its parts for easy handling
+do:""\do
+
+j:{[x;a] l:*x; r:1_x;
+  / sort possible labels; look up in distance matrix to pick furthest away
+  ol:>k!m@´k:l+´r
+  / make sure the one picked is first in next iteration
+  r:?(*!ol)[1],r
+  ?[1<#r;:o[r;a+*ol];a+*ol]}[?do;0]
+
+b:+/6*-1+=%do
+say "p2", j+b
