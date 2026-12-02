@@ -3,9 +3,7 @@ fn:"input.txt"
 (2=#ARGS)and fn:ARGS@1
 
 d:-2^od:"r"+-read fn
-k:""\"roygbv"
-l:#k
-v:!l
+v:!l:#k:""\"roygbv"
 
 / individual distances
 dst:,/l!(-v)+`v
