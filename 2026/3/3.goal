@@ -5,9 +5,7 @@ fn:"input.txt"
 df:,/d:"#"=""\'=-read fn
 (h;w):#'(d;*d)
 
-/ given point p; lookup and check 4=+/df@w/'p+´((0,0);(0,l);(l,0);(l,l))
-
-/ final option must be 1 from each border, but I want to include the last one
+/ final must be 1 from each border, inclusive
 / when expanding !m
 m:w/(h-2;w-1)
 say "p1",+/{?[1=#x;x:(0,x);x]
