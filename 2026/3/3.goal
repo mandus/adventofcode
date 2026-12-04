@@ -8,9 +8,20 @@ df:,/d:"#"=""\'=-read fn
 / final must be 1 from each border, inclusive
 / when expanding !m
 m:w/(h-2;w-1)
-say "p1",+/{?[1=#x;x:(0,x);x]
+say "p1",p1:+/{and[1=#x;x:(0,x)]
  l:1+!-1+w-*|x
  #l or :0 / skip last in each row
  +/{4=+/df@w/'p.x+´x*((0,0);(0,1);(1,0);(1,1))}'l
 }'w\'!m
 
+
+say "p2",p1++/{and[1=#x;x:(0,x)]
+ l:1+!(w-(*x))
+ k:1+!(h-(*|x))
+ or[(#l and #k);:0]
+ +/{(l;k):x; sq:p.x+´((0,0);(l,k);((l-k),(l+k));((-k),l))
+  or[(0=+/,/0>sq);:0]
+  or[(0=+/,/(w-1)<sq);:0]
+  4=+/df@w/'sq
+ }',/l,`´k
+}'w\'!m
