@@ -1,0 +1,18 @@
+#!/usr/bin/env goal
+fn:"input.txt"
+(2=#ARGS)and fn:ARGS@1
+
+df:,/d:"#"=""\'=-read fn
+(h;w):#'(d;*d)
+
+/ given point p; lookup and check 4=+/df@w/'p+´((0,0);(0,l);(l,0);(l,l))
+
+/ final option must be 1 from each border, but I want to include the last one
+/ when expanding !m
+m:w/(h-2;w-1)
+say "p1",+/{?[1=#x;x:(0,x);x]
+ l:1+!-1+w-*|x
+ #l or :0 / skip last in each row
+ +/{4=+/df@w/'p.x+´x*((0,0);(0,1);(1,0);(1,1))}'l
+}'w\'!m
+
