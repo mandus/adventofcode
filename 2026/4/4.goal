@@ -2,41 +2,14 @@
 fn:"input.txt"
 (2=#ARGS)and fn:ARGS@1
 
-\d:""\=-read fn
+d:""\=-read fn
 
-\sz:#'d
-\p:#'?'{"?"=x}^'d
-\l:p+!'-'[sz;p]
-/\m:1+_sz%p / not sure it's needed
-/ p should go from the min p (above) up to sz
+/ clean str
+c:{"?"=x}^{""=x}^
 
-/ \{[x;sz;d] 
-/ and[x<2;:1]
-/ \x
-/ \p:x+!sz-x;
-/ \{[p] l:1+_p.sz%p; {?{"?"=x}^{""=x}^ \p.d x+p.p*!p.l}'!p}'p
-/ }[*p;*sz;*d]
-
-
-/this works for one entry
-/\&/!{1=x}#(*l)!{[p] |/{i:1+_(#*d)%p.p; #?{"?"=x}^{""=x}^(*d) x+p.p*!i}'!p}'(*l)
-
-/ \{[l;d]
-/  say "work on ",l,d
-/  and[*l<2;:1]
-/  {[p] d:p.d; {say "x is ",x,"and p is",p.p
-/   \p.d
-/   i:#p.d
-/   say "and i is ",i
-/  }'!p}'l
-/ }'[l;d]
-
-/ let's take it line by line. Boring...
-\{\x
-\sz:#x
-\p:#?{"?"=x}^x
-\l:p+!(sz-p)
-and[*l<2;:1]
-
-
-}'d
+f:{
+ / initialize period as min distinct chars (exclude ?); recurse with p+1
+ p:#?c x; and[p<2;:1]
+ {[l;p] t:-_-(#l)%p; ?[2>|/#'?'c'l(!p)+`(p*!t);:p;:o[l;p+1]]}[x;p]}
+say "p1",+/f'd
+say "p2",f@,/d
