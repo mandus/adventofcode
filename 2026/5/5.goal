@@ -8,7 +8,15 @@ m[2]:"%.0f"$_(1%2)*"i"$
 m[3]:sub["1","9"]
 m[4]:"%o"$"i"$
 m[5]:{?[1=&x;"0";-1_x]}
-say "t",+/^"i"$'?{(i;j;k):x; (m k)(m j)(m i)"0"}'+!6 6 6
+
+say "t-p1",+/^"i"$'?{(i;j;k):x; (m k)(m j)(m i)"0"}'+!6 6 6
+/ for part 2, depth first search / dynamic programming with memoization 
+dp:(,"0")!(,1)
+a:{[s;i]n:(m i)s; ?[4<&n;s;n]}
+sz:#m
+f:{({n:a[x;y]; or[dp@n;(dp[n]:1;:f[n])]}x)'!sz}
+f"0"
+say "t-p2",+/"i"$!dp
 
 / [1->9] [5] [/3] [0->1] [oct] [9] [*7] [bksp] [*9]
 m:(!9)!(!9)
@@ -23,3 +31,11 @@ m[7]:{?[1=&x;"0";-1_x]}
 m[8]:$9*"i"$
 
 say "p1",+/"i"$'^?{(i;j;k):x; (m k)(m j)(m i)"0"}'+!9 9 9
+
+/ for part 2, depth first search / dynamic programming with memoization 
+dp:(,"0")!(,1)
+a:{[s;i]n:(m i)s; ?[4<&n;s;n]}
+sz:#m
+f:{({n:a[x;y]; or[dp@n;(dp[n]:1;:f[n])]}x)'!sz}
+f"0"
+say "p2",+/"i"$!dp
