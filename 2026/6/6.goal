@@ -1,0 +1,15 @@
+#!/usr/bin/env goal
+fn:"input.txt"
+(2=#ARGS)and fn:ARGS@1
+
+/ read data, create map and find those missing in keys (mx)
+mx:(!m)^?,//!m,.m:(*d)!","\*1_d:+"-"\=-read fn
+/ ammend map with the missing keys
+m:@[m;mx;:;(#mx)#,()]
+/ mapped the reverse way to get all connections
+rm:(,/.m),'(,/(.#'m)#'(!m))
+/ update map with the reversed
+m:m{@[x;*y;,;*|y]}/rm
+
+/ remove corner and sides until we only have the center left:
+say "p1:",!{s:&4>#'x; i:s^x; ?[1<#i;(!i)!(s^)'.i;i]}/m
