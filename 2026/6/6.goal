@@ -1,6 +1,7 @@
 #!/usr/bin/env goal
 fn:"input.txt"
 (2=#ARGS)and fn:ARGS@1
+or[((2=#ARGS)and dst:"7");dst:"2026"]
 
 / read data, create map and find those missing in keys (mx)
 mx:(!m)^?,//!m,.m:(*d)!","\*1_d:+"-"\=-read fn
@@ -13,3 +14,29 @@ m:m{@[x;*y;,;*|y]}/rm
 
 / remove corner and sides until we only have the center left:
 say "p1:",!{s:&4>#'x; i:s^x; ?[1<#i;(!i)!(s^)'.i;i]}/m
+
+
+/ breadth first search, from src to dst
+bfs:{[s;d] 
+ v::(,s)!,0; q:,s
+ {c:*x; cd:v[c]
+  n:(!v)^m c
+  v::@[v;n;:;1+cd]
+  ?[p.d¿n;:!"";1_x,n]}/q
+ v[d]}
+
+\d1:bfs["1";dst]
+\d2:bfs["2";dst]
+\d3:bfs["3";dst]
+
+?[dst="2026"
+/ real
+(c1:47 30; c2:29 59; c3:56 35)
+/ test
+(c1:11 20; c2:10 22; c3:12 20)]
+
+abs(x-x1)+abs(y-y1) = d1
+abs(x-x2)+abs(y-y2) = d2
+abs(x-x3)+abs(y-y3) = d3
+
+
