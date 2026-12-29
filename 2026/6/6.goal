@@ -35,8 +35,34 @@ bfs:{[s;d]
 / test
 (c1:11 20; c2:10 22; c3:12 20)]
 
-abs(x-x1)+abs(y-y1) = d1
-abs(x-x2)+abs(y-y2) = d2
-abs(x-x3)+abs(y-y3) = d3
+/ abs(x-x1)+abs(y-y1) = d1
+/ abs(x-x2)+abs(y-y2) = d2
+/ abs(x-x3)+abs(y-y3) = d3
 
+/ coors around point x in distance y
+c:{u:(x-(0;y))++,/(!y+1)*`((-1;1);(1;1))
+ l:(x+(0;y))++,/(!y+1)*`((-1;-1);(1;-1))
+ ?(+u),+l}
+p1:c[c1;d1]
+p2:c[c2;d2]
+p3:c[c3;d3]
 
+say "p2",p3@&p3¿p2@&p2¿p1
+
+cs:&3>#'m
+\(bfs[;dst])'cs
+\(bfs[;"1"])'cs
+\(bfs[;"2"])'cs
+\(bfs[;"3"])'cs
+
+q1:c[c1]'(bfs[;"1"])'cs
+q2:c[c2]'(bfs[;"2"])'cs
+q3:c[c3]'(bfs[;"3"])'cs
+w:{x@&x¿y@&y¿z}
+say "corners"
+\w'[q1;q2;q3]
+\(bfs[;"551"])'cs
+\(bfs[;"551"])'"1" "2" "3"
+\bfs["2026";"551"]
+
+\w[c[c1;23];c[c2;24];c[c3;27]]
