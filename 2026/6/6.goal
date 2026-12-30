@@ -1,7 +1,7 @@
 #!/usr/bin/env goal
 fn:"input.txt"
 (2=#ARGS)and fn:ARGS@1
-or[((2=#ARGS)and dst:"7");dst:"2026"]
+or[((fn="input.txt")and dst:"2026");dst:"7"]
 
 / read data, create map and find those missing in keys (mx)
 mx:(!m)^?,//!m,.m:(*d)!","\*1_d:+"-"\=-read fn
@@ -15,9 +15,8 @@ m:m{@[x;*y;,;*|y]}/rm
 / remove corner and sides until we only have the center left:
 say "p1:",!{s:&4>#'x; i:s^x; ?[1<#i;(!i)!(s^)'.i;i]}/m
 
-
-/ breadth first search, from src to dst
-bfs:{[s;d] 
+/ manhatten distance; breadth first search, from src to dst
+mh:{[s;d] 
  v::(,s)!,0; q:,s
  {c:*x; cd:v[c]
   n:(!v)^m c
@@ -25,44 +24,36 @@ bfs:{[s;d]
   ?[p.d¿n;:!"";1_x,n]}/q
  v[d]}
 
-\d1:bfs["1";dst]
-\d2:bfs["2";dst]
-\d3:bfs["3";dst]
-
+/ test nodes
 ?[dst="2026"
 / real
-(c1:47 30; c2:29 59; c3:56 35)
+(tc:(47 30;29 59;56 35))
 / test
-(c1:11 20; c2:10 22; c3:12 20)]
+(tc:(11 20;10 22;12 20))]
 
-/ abs(x-x1)+abs(y-y1) = d1
-/ abs(x-x2)+abs(y-y2) = d2
-/ abs(x-x3)+abs(y-y3) = d3
+/ corners
+cs:^&3>#'m
+A:*cs
+/ corner distances; to find side and two adjacent corners
+<cd:(1_cs)!(mh[;A])'1_cs
+B:*!<cd
+/ short side
+S:cd B
 
-/ coors around point x in distance y
-c:{u:(x-(0;y))++,/(!y+1)*`((-1;1);(1;1))
- l:(x+(0;y))++,/(!y+1)*`((-1;-1);(1;-1))
- ?(+u),+l}
-p1:c[c1;d1]
-p2:c[c2;d2]
-p3:c[c3;d3]
+/ construct all possible flip/rotate matrices
+k:(1 0;0 1)
+ks:,/(1 1;-1 1;1 -1;-1 -1)*`´(k;|k)
 
-say "p2",p3@&p3¿p2@&p2¿p1
+/ local "basis"
+r:{0.5*(mh[x;A]+mh[x;B]-S)}
+c:{0.5*(S+mh[x;A]-mh[x;B])}
 
-cs:&3>#'m
-\(bfs[;dst])'cs
-\(bfs[;"1"])'cs
-\(bfs[;"2"])'cs
-\(bfs[;"3"])'cs
+/ map the test nodes to local basis
+rc:{(r x;c x)}'"1" "2" "3"
 
-q1:c[c1]'(bfs[;"1"])'cs
-q2:c[c2]'(bfs[;"2"])'cs
-q3:c[c3]'(bfs[;"3"])'cs
-w:{x@&x¿y@&y¿z}
-say "corners"
-\w'[q1;q2;q3]
-\(bfs[;"551"])'cs
-\(bfs[;"551"])'"1" "2" "3"
-\bfs["2026";"551"]
-
-\w[c[c1;23];c[c2;24];c[c3;27]]
+/ compute translation for first test node
+tks:(tc 0)-´math.mmu[;rc 0]'ks
+/ find index in ks/tks where both "2" and "3" match
+fi:{&(tc x)~´tks+math.mmu[;rc x]'ks}
+i:*(fi 1)#fi 2
+say "p2:",","/$'"i"$'math.mmu[ks i;(r[dst];c[dst])]+tks i
