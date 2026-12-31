@@ -1,0 +1,24 @@
+#!/usr/bin/env goal
+fn:"input.txt"
+(2=#ARGS)and fn:ARGS@1
+
+d:" "\'=-read fn
+
+/ For each line; @
+/ 0: location
+/ 1: always "is" - ignore
+/ 2: "at" -> 3 give coor (split ","\ to get (x,y)
+/    "between" -> 3 5 gives locations for between
+/ 3: "from" -> 2 gives offset (x,y) from location in 4 (maybe we need to add both ways ?)
+
+/ each entry is a lambda projection taking the map as the final argument
+bw:{[id;l;r;m] say "%s -> l: %s, r: %s"$(id;l;r); "i"$0.5*m[l;m]+m[r;m]}
+fr:{[id;c;f;m] say "%s -> off %s from %s"$(id;c;f); or[f¿!m;:`say "%s is not in map"$f]; ("i"$","\c)+m[f;m]} 
+dl:{[id;x;m] say "%s -> coor %s"$(id;x); "i"$","\x}
+m:(()!()){w:?["at"=y 2;dl[y 0;y 3] /{[x;] x}["i"$","\y 3]
+              "between"=y 2;bw[y 0;y 3;y 5]
+              fr[y 0;y 2;y 4]]
+  @[x;y 0;:;w]}/d
+
+say "p1:",","/$'m["SHOVEL";m]
+say "p2:",","/$'m["X";m]
