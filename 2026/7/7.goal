@@ -12,21 +12,24 @@ d:" "\'=-read fn
 / 3: "from" -> 2 gives offset (x,y) from location in 4 (maybe we need to add both ways ?)
 
 / each entry is a lambda projection taking the map as the final argument
-bw:{[id;l;r;m] say "%s -> l: %s, r: %s"$(id;l;r); "i"$0.5*m[l;m]+m[r;m]}
-fr:{[id;c;f;m] say "%s -> off %s from %s"$(id;c;f); or[f¿!m;:`say "%s is not in map"$f]; ("i"$","\c)+m[f;m]} 
+bw:{[id;l;r;m] say "%s -> l: %s, r: %s"$(id;l;r); or[and[l¿!m;r¿!m];:error"%s or %s not in map"$(l;r)]; "i"$0.5*('m[l;m])+('m[r;m])}
+fr:{[id;c;f;m] say "%s -> off %s from %s"$(id;c;f); or[f¿!m;:error"%s is not in map"$f]; ("i"$","\c)+('m[f;m])} 
 dl:{[id;x;m] say "%s -> coor %s"$(id;x); "i"$","\x}
 m:(()!()){w:?["at"=y 2;dl[y 0;y 3] /{[x;] x}["i"$","\y 3]
               "between"=y 2;bw[y 0;y 3;y 5]
               fr[y 0;y 2;y 4]]
   @[x;y 0;:;w]}/d
 
+/ Propagate errors through the calculation; only substitute at the top level.
+crds:{or[and[x¿!m;m[x;m]];()]}
 say "p1:",","/$'m["SHOVEL";m]
 
-rev:{[id;c;f;m] say "%s -> negoff %s from %s"$(id;c;f); or[f¿!m;:`say "%s is not in map"$f]; (-"i"$","\c)+m[f;m]} 
+/rev:{[id;c;f;m] say "%s -> negoff %s from %s"$(id;c;f); or[f¿!m;:`say "%s is not in map"$f]; (-"i"$","\c)+m[f;m]} 
 / reverse-map "from" lines with reverse not already in map
 /m:m{id:y 4;c:y 2;f:y 0; ?[id in !x;x;@[x;id;:;rev[id;c;f]]]}/d@&"from"=d@`3
 / reverse-map all "from" lines
 / m:m{id:y 4;c:y 2;f:y 0; @[x;id;:;rev[id;c;f]]}/d@&"from"=d@`3
 / say "p2:",","/$'m["X";m]
 t:"X"
-say "t %s: %s"$(t;","/$'m[t;m])
+say "t %s: %s"$(t;","/$'crds t)
+\?{crds x}'!m
