@@ -21,4 +21,12 @@ m:(()!()){w:?["at"=y 2;dl[y 0;y 3] /{[x;] x}["i"$","\y 3]
   @[x;y 0;:;w]}/d
 
 say "p1:",","/$'m["SHOVEL";m]
-say "p2:",","/$'m["X";m]
+
+rev:{[id;c;f;m] say "%s -> negoff %s from %s"$(id;c;f); or[f¿!m;:`say "%s is not in map"$f]; (-"i"$","\c)+m[f;m]} 
+/ reverse-map "from" lines with reverse not already in map
+/m:m{id:y 4;c:y 2;f:y 0; ?[id in !x;x;@[x;id;:;rev[id;c;f]]]}/d@&"from"=d@`3
+/ reverse-map all "from" lines
+/ m:m{id:y 4;c:y 2;f:y 0; @[x;id;:;rev[id;c;f]]}/d@&"from"=d@`3
+/ say "p2:",","/$'m["X";m]
+t:"X"
+say "t %s: %s"$(t;","/$'m[t;m])
